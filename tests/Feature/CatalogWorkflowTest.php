@@ -26,6 +26,8 @@ class CatalogWorkflowTest extends TestCase
         $this->get(route('login'))
             ->assertOk()
             ->assertSee('Masuk ke akunmu')
+            ->assertSee('UMKM-KU')
+            ->assertDontSee('Katalog TEFA')
             ->assertDontSee('catalog-nav-link');
     }
 
@@ -45,7 +47,7 @@ class CatalogWorkflowTest extends TestCase
     {
         $this->get(route('register'))
             ->assertOk()
-            ->assertSee('Buat akun TEFA')
+            ->assertSee('Buat akun UMKM-KU')
             ->assertDontSee('catalog-nav-link');
     }
 

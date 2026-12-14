@@ -50,7 +50,7 @@ class AuthController extends Controller
         Auth::login($user);
         $request->session()->regenerate();
 
-        return redirect()->route('dashboard')->with('success', 'Akun berhasil dibuat. Selamat datang di Katalog TEFA!');
+        return redirect()->route('dashboard')->with('success', 'Akun berhasil dibuat. Selamat datang di UMKM-KU!');
     }
 
     public function logout(Request $request): RedirectResponse

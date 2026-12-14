@@ -33,7 +33,7 @@
                 <div class="notice notice-warm"><strong>Pengajuan sedang ditinjau.</strong> Admin akan memeriksa informasi usaha Anda. Status terbaru dapat dilihat di halaman ini.</div>
                 <div class="application-summary"><strong>{{ $application->business_name }}</strong><span>{{ $application->categories }} · Diajukan {{ $application->created_at->format('d M Y') }}</span></div>
             @elseif ($application?->status === 'approved')
-                <div class="notice notice-success"><strong>Lisensi aktif · {{ $application->license_number }}</strong><br>Produk Anda dapat dipublikasikan di Katalog TEFA.</div>
+                <div class="notice notice-success"><strong>Lisensi aktif · {{ $application->license_number }}</strong><br>Produk Anda dapat dipublikasikan di UMKM-KU.</div>
             @elseif ($application?->status === 'rejected')
                 <div class="notice notice-error"><strong>Pengajuan perlu diperbaiki.</strong> {{ $application->admin_note }}</div>
             @elseif ($application?->status === 'revoked')

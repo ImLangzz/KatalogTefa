@@ -5,9 +5,9 @@
 @section('content')
     <section class="auth-wrap">
         <div class="auth-card">
-            <div class="auth-brand"><span class="brand-mark">T</span><span>Katalog <b>TEFA</b></span></div>
+            <div class="auth-brand"><span class="brand-mark">U</span><span>UMKM-KU</span></div>
             <span class="eyebrow">{{ $mode === 'login' ? 'SENANG BERTEMU KEMBALI' : 'MULAI BERKARYA BERSAMA' }}</span>
-            <h1>{{ $mode === 'login' ? 'Masuk ke akunmu' : 'Buat akun TEFA' }}</h1>
+            <h1>{{ $mode === 'login' ? 'Masuk ke akunmu' : 'Buat akun UMKM-KU' }}</h1>
             <p class="muted">{{ $mode === 'login' ? 'Kelola katalog dan promosikan produk TEFA-mu.' : 'Daftar sebagai pengunjung, lalu ajukan lisensi untuk mulai berjualan.' }}</p>
             <form method="POST" action="{{ route($mode === 'login' ? 'login.store' : 'register.store') }}" class="form-stack">
                 @csrf

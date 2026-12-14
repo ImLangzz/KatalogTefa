@@ -95,7 +95,7 @@ class CatalogController extends Controller
                 ActivityEntry::create([
                     'user_id' => $lockedUser->id,
                     'type' => 'info',
-                    'message' => 'Produk "'.$product->name.'" dipublikasikan di Katalog TEFA.',
+                    'message' => 'Produk "'.$product->name.'" dipublikasikan di UMKM-KU.',
                 ]);
 
                 return $product;

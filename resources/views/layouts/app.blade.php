@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'Katalog TEFA') · Katalog TEFA</title>
+    <title>@yield('title', 'UMKM-KU') · UMKM-KU</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -13,7 +13,7 @@
 <body>
     <header class="site-header">
         <div class="nav-shell">
-            <a class="brand" href="{{ route('catalog.index') }}"><span class="brand-mark">T</span><span>Katalog <b>TEFA</b></span></a>
+            <a class="brand" href="{{ route('catalog.index') }}"><span class="brand-mark">U</span><span>UMKM-KU</span></a>
             <button class="menu-toggle" type="button" aria-expanded="false" aria-label="Buka navigasi">☰</button>
             <nav class="main-nav" aria-label="Navigasi utama">
                 @auth
@@ -40,6 +40,6 @@
     @endif
 
     <main>@yield('content')</main>
-    <footer class="site-footer"><div class="footer-inner"><a class="brand" href="{{ route('catalog.index') }}">Katalog <b>TEFA</b></a><span>Ruang digital produk unggulan Teaching Factory.</span></div></footer>
+    <footer class="site-footer"><div class="footer-inner"><a class="brand" href="{{ route('catalog.index') }}">UMKM-KU</a><span>Ruang digital produk unggulan Teaching Factory.</span></div></footer>
 </body>
 </html>

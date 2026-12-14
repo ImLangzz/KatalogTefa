@@ -1,4 +1,4 @@
-# Katalog TEFA
+# UMKM-KU
 
 Katalog produk Teaching Factory berbasis Laravel. Pengunjung dapat mencari katalog, pedagang mengajukan lisensi sebelum menerbitkan produk, dan admin mengelola verifikasi serta laporan pengguna.
 

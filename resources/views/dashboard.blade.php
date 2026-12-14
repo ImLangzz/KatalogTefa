@@ -193,7 +193,7 @@
     @else
         <section class="dashboard-shell" data-authenticated-dashboard>
             <div class="dashboard-banner">
-                <div><span class="eyebrow">PANEL AKUN TEFA</span><h1>Dashboard {{ auth()->user()->isVerifiedSeller() ? 'Pedagang' : 'Pengunjung' }}</h1><p>{{ auth()->user()->isVerifiedSeller() ? 'Promosikan produk UMKM Anda di Katalog TEFA.' : 'Jelajahi produk UMKM dan karya Teaching Factory.' }}</p></div>
+                <div><span class="eyebrow">PANEL AKUN UMKM-KU</span><h1>Dashboard {{ auth()->user()->isVerifiedSeller() ? 'Pedagang' : 'Pengunjung' }}</h1><p>{{ auth()->user()->isVerifiedSeller() ? 'Promosikan produk UMKM Anda di UMKM-KU.' : 'Jelajahi produk UMKM dan karya Teaching Factory.' }}</p></div>
                 <div class="user-summary"><span class="seller-avatar">{{ mb_substr(auth()->user()->name, 0, 1) }}</span><div><span class="role-pill {{ auth()->user()->isVerifiedSeller() ? 'seller' : 'visitor' }}">{{ auth()->user()->isVerifiedSeller() ? 'Pedagang' : 'Pengunjung' }}</span><strong>{{ auth()->user()->name }}</strong><small>{{ auth()->user()->email }}</small></div></div>
             </div>
             <div class="user-dashboard-grid">
@@ -288,7 +288,7 @@
                     @if (auth()->user()->isVerifiedSeller())
                         <section id="katalog-saya" class="panel-card promotion-panel" data-user-panel="katalog-saya">
                             @if ($products->isEmpty())
-                                <div class="promotion-heading"><span class="promotion-heading-icon" aria-hidden="true">↗</span><div><span class="eyebrow">ETALASE UMKM TERVERIFIKASI</span><h2>Promosikan produk Anda</h2><p>Kenalkan toko dan produk Anda kepada pengunjung Katalog TEFA.</p></div></div>
+                                <div class="promotion-heading"><span class="promotion-heading-icon" aria-hidden="true">↗</span><div><span class="eyebrow">ETALASE UMKM TERVERIFIKASI</span><h2>Promosikan produk Anda</h2><p>Kenalkan toko dan produk Anda kepada pengunjung UMKM-KU.</p></div></div>
                                 <form method="POST" action="{{ route('products.store') }}" enctype="multipart/form-data" class="form-stack product-form">
                                     @csrf
                                     <h3 class="form-section-title">1. Informasi toko dan jualan</h3>
@@ -309,7 +309,7 @@
                                     <button class="button button-full" type="submit">Publikasikan katalog <span>→</span></button>
                                 </form>
                             @else
-                                <div class="promotion-heading"><span class="promotion-heading-icon" aria-hidden="true">✓</span><div><span class="eyebrow">ETALASE UMKM TERVERIFIKASI</span><h2>Produk Anda sudah dipromosikan</h2><p>Kelola informasi katalog yang telah Anda tampilkan di Katalog TEFA.</p></div></div>
+                                <div class="promotion-heading"><span class="promotion-heading-icon" aria-hidden="true">✓</span><div><span class="eyebrow">ETALASE UMKM TERVERIFIKASI</span><h2>Produk Anda sudah dipromosikan</h2><p>Kelola informasi katalog yang telah Anda tampilkan di UMKM-KU.</p></div></div>
                                 @foreach ($products as $product)
                                     <article class="seller-product-row">
                                         <span class="mini-product-image">@if ($product->images && count($product->images))<img src="{{ asset('storage/'.$product->images[0]) }}" alt="">@else<span>{{ mb_substr($product->category, 0, 1) }}</span>@endif</span>

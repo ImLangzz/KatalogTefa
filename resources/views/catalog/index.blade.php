@@ -17,7 +17,7 @@
             </div>
             <aside class="hero-card">
                 <div class="hero-card-top"><span class="shield-icon">✓</span><span class="eyebrow">BELANJA LEBIH YAKIN</span></div>
-                <h2>Jelajahi Katalog TEFA</h2>
+                <h2>Jelajahi Produk UMKM</h2>
                 <p>Setiap penjual yang tampil telah melalui proses verifikasi lisensi oleh admin.</p>
                 @auth
                     <a class="button button-outline" href="{{ route('dashboard') }}">Buka dashboard</a>
@@ -63,5 +63,5 @@
         @endif
     </section>
 
-    <section class="seller-cta"><div><span class="eyebrow">PUNYA PRODUK TEFA?</span><h2>Jadikan karya Anda lebih dikenal.</h2><p>Ajukan lisensi pedagang untuk mulai menampilkan produk di Katalog TEFA.</p></div><a class="button button-light" href="{{ auth()->guest() ? route('register') : (auth()->user()->isVerifiedSeller() || auth()->user()->isAdmin() ? route('dashboard') : route('licenses.index')) }}">Mulai berjualan <span>→</span></a></section>
+    <section class="seller-cta"><div><span class="eyebrow">PUNYA PRODUK TEFA?</span><h2>Jadikan karya Anda lebih dikenal.</h2><p>Ajukan lisensi pedagang untuk mulai menampilkan produk di UMKM-KU.</p></div><a class="button button-light" href="{{ auth()->guest() ? route('register') : (auth()->user()->isVerifiedSeller() || auth()->user()->isAdmin() ? route('dashboard') : route('licenses.index')) }}">Mulai berjualan <span>→</span></a></section>
 @endsection
