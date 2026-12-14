@@ -28,12 +28,32 @@ class CatalogWorkflowTest extends TestCase
             ->assertDontSee('catalog-nav-link');
     }
 
+    public function test_https_proxy_generates_secure_asset_urls(): void
+    {
+        $this->withServerVariables([
+            'REMOTE_ADDR' => '127.0.0.1',
+            'HTTP_HOST' => 'tefa.ngrok-free.dev',
+            'HTTP_X_FORWARDED_HOST' => 'tefa.ngrok-free.dev',
+            'HTTP_X_FORWARDED_PROTO' => 'https',
+        ])->get('/login')
+            ->assertOk()
+            ->assertSee('https://tefa.ngrok-free.dev/build/assets/app-', false);
+    }
+
     public function test_registration_page_does_not_show_the_catalog_navigation_item(): void
     {
         $this->get(route('register'))
             ->assertOk()
             ->assertSee('Buat akun TEFA')
             ->assertDontSee('catalog-nav-link');
+    }
+
+    public function test_registration_page_can_reveal_password_confirmation(): void
+    {
+        $this->get(route('register'))
+            ->assertOk()
+            ->assertSee('id="auth-password-confirmation"', false)
+            ->assertSee('aria-controls="auth-password-confirmation"', false);
     }
 
     public function test_logout_invalidates_session_and_prevents_dashboard_from_being_cached(): void

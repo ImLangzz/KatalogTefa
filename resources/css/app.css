@@ -6,6 +6,7 @@
 :root {
     font-family: 'DM Sans', sans-serif;
     color: #1c2923;
+    color-scheme: light;
     background: #fff;
     font-synthesis: none;
     text-rendering: optimizeLegibility;
@@ -19,8 +20,10 @@
 }
 
 * { box-sizing: border-box; }
-body { margin: 0; min-width: 320px; background: #fff; font-size: 14px; line-height: 1.55; }
+body { margin: 0; min-width: 0; background: #fff; font-size: 14px; line-height: 1.55; }
 button, input, textarea, select { font: inherit; }
+input:not([type=checkbox]):not([type=file]), textarea, select { color: var(--ink); caret-color: var(--green); }
+input::placeholder, textarea::placeholder { color: #a1aaa3; opacity: 1; }
 a { color: inherit; text-decoration: none; }
 button { cursor: pointer; }
 .button:focus-visible, .product-card:focus-visible, .category-chip:focus-visible, .side-link:focus-visible, .tab-link:focus-visible, .filter-pill:focus-visible, .menu-toggle:focus-visible, .password-toggle:focus-visible, .nav-logout:focus-visible, .back-link:focus-visible { outline: 3px solid #8eae93; outline-offset: 3px; }
@@ -255,18 +258,21 @@ h1, h2, h3 { font-family: Manrope, sans-serif; }
 }
 @media (max-width: 680px) {
     .nav-shell, .footer-inner, .section-shell, .dashboard-shell { width: min(100% - 32px, 560px); }
-    .site-header { height: 62px; }.menu-toggle { display: block; }.main-nav { display: none; position: absolute; top: 61px; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 5px; padding: 14px 20px 18px; border-bottom: 1px solid var(--line); background: white; box-shadow: 0 12px 20px #24372a12; }.main-nav.is-open { display: flex; }.main-nav > a:not(.button) { padding: 10px; }.main-nav .button { width: max-content; }.nav-user { max-width: none; }
+    .site-header { height: 62px; }.menu-toggle { display: grid; width: 44px; height: 44px; place-items: center; }.main-nav { display: none; position: absolute; top: 61px; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 5px; padding: 14px 20px 18px; border-bottom: 1px solid var(--line); background: white; box-shadow: 0 12px 20px #24372a12; }.main-nav.is-open { display: flex; }.main-nav > a:not(.button) { padding: 10px; }.main-nav .button { width: max-content; }.nav-user { max-width: none; }
     .hero-inner { width: min(100% - 32px, 560px); grid-template-columns: 1fr; gap: 26px; padding: 43px 0; }.hero h1 { font-size: 38px; }.hero-card { padding: 20px; }
     .catalog-section { padding-top: 42px; padding-bottom: 48px; }.section-heading { align-items: flex-start; }.section-heading h2 { font-size: 22px; }.product-grid { gap: 12px; }.product-image { height: 165px; }.product-info { padding: 12px; }.product-info h3 { font-size: 15px; }.product-bottom { align-items: flex-start; flex-direction: column; }.verified-badge { font-size: 9px; }
     .seller-cta { align-items: flex-start; flex-direction: column; padding: 30px 20px; }.seller-cta h2 { font-size: 20px; }.footer-inner { gap: 12px; }.footer-inner > span { max-width: 170px; text-align: right; }
     .auth-wrap { min-height: calc(100vh - 130px); padding: 30px 16px; }.auth-card { padding: 25px 21px; }.auth-brand { display: flex; }
     .dashboard-shell { margin-top: 20px; }.dashboard-banner { align-items: flex-start; flex-direction: column; padding: 18px; }.admin-banner { flex-direction: row; flex-wrap: wrap; }.admin-active { margin: 4px 0 0 58px; }.dashboard-banner h1 { font-size: 21px; }.user-summary { width: 100%; }
     .user-dashboard-grid { grid-template-columns: 1fr; }.dashboard-sidebar { position: static; display: grid; grid-template-columns: repeat(2, 1fr); }.dashboard-sidebar > .eyebrow, .sidebar-note { grid-column: 1 / -1; }.visitor-menu-panel { position: static; }.side-link { font-size: 10px; }.dashboard-content { gap: 12px; }.panel-card { padding: 16px; }.promotion-heading { padding: 13px; }.promotion-heading h2 { font-size: 17px; }
+    .form-stack input:not([type=checkbox]):not([type=file]), .form-stack textarea, .form-stack select, .search-form input, .inline-action input, .filter-search { min-height: 48px; color: var(--ink); font: 16px/1.4 system-ui, sans-serif; caret-color: var(--green); }
+    .form-stack input::placeholder, .form-stack textarea::placeholder, .search-form input::placeholder, .filter-search::placeholder { color: #a1aaa3; }
+    .button-small, .filter-pill, .tab-link, .category-chip { min-height: 40px; }.side-link { min-height: 44px; }
     .form-grid { grid-template-columns: 1fr; }.metrics-grid { grid-template-columns: repeat(2, 1fr); }.metric-card { min-height: 78px; }.filter-row { align-items: stretch; flex-direction: column; }.filter-search { max-width: none; }.inline-action { flex-wrap: wrap; }.inline-action input { flex: 1; }.inline-action .button { flex: 0 0 auto; }.report-actions { flex-wrap: wrap; }.account-row { align-items: flex-start; }.account-row > .role-pill { margin-left: auto; }.account-copy > span { overflow-wrap: anywhere; }
     .detail-shell { width: min(100% - 32px, 560px); margin-top: 20px; }.detail-card { grid-template-columns: 1fr; border-radius: 15px; }.detail-gallery, .detail-placeholder { min-height: 320px; max-height: 400px; }.detail-main-image { min-height: 320px; max-height: 400px; }.detail-placeholder span { font-size: 70px; }.detail-content { padding: 22px; }.detail-content h1 { font-size: 25px; }.detail-price { font-size: 22px; }.location-inputs { grid-template-columns: 1fr 1fr; }.location-inputs .button { grid-column: 1 / -1; }
 }
 @media (max-width: 400px) {
-    .product-grid { grid-template-columns: 1fr; }.product-image { height: 220px; }
+    .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }.product-card { min-width: 0; }.product-image { height: 150px; }.product-info { padding: 10px; }.product-info h3 { font-size: 14px; overflow-wrap: anywhere; }.product-bottom > strong, .seller-line { overflow-wrap: anywhere; }
     .license-steps { grid-template-columns: 1fr 1fr; gap: 5px; }.step { align-items: flex-start; flex-direction: column; }.step strong { font-size: 8px; }
     .metrics-grid { gap: 7px; }.dashboard-tabs { gap: 5px; }.tab-link { padding: 7px 9px; font-size: 10px; }
 }

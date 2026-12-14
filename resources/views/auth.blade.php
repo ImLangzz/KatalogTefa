@@ -22,7 +22,12 @@
                     </span>
                 </label>
                 @if ($mode === 'register')
-                    <label>Ulangi kata sandi<input type="password" name="password_confirmation" autocomplete="new-password" required minlength="8" placeholder="••••••••"></label>
+                    <label>Ulangi kata sandi
+                        <span class="password-field">
+                            <input id="auth-password-confirmation" type="password" name="password_confirmation" autocomplete="new-password" required minlength="8" placeholder="••••••••">
+                            <button class="password-toggle" type="button" aria-controls="auth-password-confirmation" aria-label="Tampilkan kata sandi" aria-pressed="false" data-password-toggle>Tampilkan</button>
+                        </span>
+                    </label>
                 @else
                     <label class="checkbox-label"><input type="checkbox" name="remember" value="1"> Ingat saya</label>
                 @endif
