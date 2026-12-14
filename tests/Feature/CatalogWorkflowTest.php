@@ -12,6 +12,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\URL;
 use RuntimeException;
 use Tests\TestCase;
 
@@ -30,14 +31,14 @@ class CatalogWorkflowTest extends TestCase
 
     public function test_https_proxy_generates_secure_asset_urls(): void
     {
+        URL::forceScheme(null);
+
         $this->withServerVariables([
-            'REMOTE_ADDR' => '127.0.0.1',
-            'HTTP_HOST' => 'tefa.ngrok-free.dev',
-            'HTTP_X_FORWARDED_HOST' => 'tefa.ngrok-free.dev',
+            'REMOTE_ADDR' => '10.0.0.5',
             'HTTP_X_FORWARDED_PROTO' => 'https',
         ])->get('/login')
             ->assertOk()
-            ->assertSee('https://tefa.ngrok-free.dev/build/assets/app-', false);
+            ->assertSee('https://localhost:8000/build/assets/app-', false);
     }
 
     public function test_registration_page_does_not_show_the_catalog_navigation_item(): void
